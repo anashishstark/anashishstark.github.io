@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Stark Growth | Social Media Manager</title>
+    <!-- Google Fonts & simple reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FEF7E8;  /* warm off-white, yellow undertone */
+            color: #2C2B28;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Yellow & brown theme */
+        :root {
+            --primary-yellow: #F5B042;
+            --deep-brown: #5E3A1C;
+            --soft-brown: #7B4A2A;
+            --light-yellow-bg: #FFF4E0;
+            --card-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+        }
+
+        /* Navigation - now only website name with border */
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            padding: 1.5rem 2rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-border {
+            border: 2px solid var(--primary-yellow);
+            background: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--deep-brown);
+            font-family: 'Inter', sans-serif;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: all 0.2s ease;
+        }
+
+        .brand-border:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(245,176,66,0.15);
+            border-color: #E69C2E;
+        }
+
+        /* container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.8rem;
+        }
+
+        /* hero */
+        .hero {
+            text-align: center;
+            padding: 2.5rem 0 3rem 0;
+            animation: fadeUp 0.6s ease;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--deep-brown);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            max-width: 900px;
+            margin: 0 auto 1rem;
+        }
+
+        .hero .subhead {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #7B5A3C;
+            margin-bottom: 1.8rem;
+        }
+
+        .btn-book {
+            background: var(--primary-yellow);
+            border: none;
+            padding: 0.9rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 18px rgba(245,176,66,0.3);
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        .btn-book:hover {
+            background: #E69C2E;
+            transform: scale(1.02);
+            box-shadow: 0 10px 22px rgba(245,176,66,0.4);
+        }
+
+        /* Problem solution section */
+        .problem-solution {
+            background: var(--light-yellow-bg);
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+        }
+
+        .problem-solution h2 {
+            font-size: 2rem;
+            color: var(--deep-brown);
+            margin-bottom: 1rem;
+        }
+
+        .problem-solution p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0.5rem auto;
+            color: #4C3A28;
+        }
+
+        .solution-highlight {
+            font-weight: 700;
+            color: #C96F0E;
+            margin-top: 1.2rem;
+            font-size: 1.2rem;
+        }
+
+        /* services */
+        .services {
+            margin: 3.5rem 0;
+        }
+
+        .services h2 {
+            font-size: 1.9rem;
+            color: var(--deep-brown);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .service-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: white;
+            padding: 1.5rem 1.8rem;
+            border-radius: 1.5rem;
+            flex: 1 1 200px;
+            min-width: 180px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-yellow);
+            transition: all 0.25s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.1);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            color: var(--deep-brown);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            color: #6C4F2E;
+            font-size: 0.9rem;
+        }
+
+        /* slideshow section (before/after) */
+        .slideshow-section {
+            margin: 4rem 0;
+        }
+
+        .slideshow-section h2 {
+            font-size: 1.9rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--deep-brown);
+        }
+
+        .slider-container {
+            background: #FFF1DF;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .slider-main {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-img {
+            max-width: 100%;
+            border-radius: 1.2rem;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            width: auto;
+            height: auto;
+            max-height: 550px;
+            object-fit: contain;
+            background: #F2E4D0;
+        }
+
+        .slide-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-top: 1.8rem;
+        }
+
+        .slide-btn {
+            background: var(--deep-brown);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .slide-btn:hover {
+            background: var(--primary-yellow);
+            color: var(--deep-brown);
+        }
+
+        .slide-counter {
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: 500;
+            color: var(--soft-brown);
+        }
+
+        /* reviews section */
+        .reviews {
+            margin: 4rem 0;
+        }
+
+        .reviews h2 {
+            font-size: 1.9rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--deep-brown);
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.2rem;
+            border-left: 6px solid var(--primary-yellow);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #3C2A1A;
+            margin-bottom: 0.8rem;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: var(--deep-brown);
+        }
+
+        /* copyright footer */
+        .copyright {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid #EADABC;
+            color: #7C5F3E;
+            font-size: 0.85rem;
+        }
+
+        /* animation */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* mobile responsiveness */
+        @media (max-width: 700px) {
+            .container {
+                padding: 0 1rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .hero .subhead {
+                font-size: 1rem;
+            }
+            .top-nav {
+                justify-content: center;
+                padding: 1rem 1rem;
+            }
+            .brand-border {
+                font-size: 1.3rem;
+                padding: 0.4rem 1.4rem;
+            }
+            .service-card h3 {
+                font-size: 1.2rem;
+            }
+            .slide-img {
+                max-height: 380px;
+            }
+        }
+
+        /* custom width for images as per spec 720x1650, maintain aspect */
+        .slide-img {
+            width: auto;
+            max-width: 100%;
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Navigation: only website name with border (removed about/pricing/contact buttons) -->
+<div class="top-nav">
+    <div class="brand-border">✨ Stark Growth ✨</div>
+</div>
+
+<main class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>I Help Businesses Get More Clients Using Social Media Marketing</h1>
+        <div class="subhead">Helping Real Estate & Local Businesses Generate Leads in 30 Days</div>
+        <button class="btn-book" id="bookAppointmentBtn">Book a Free Appointment</button>
+    </div>
+
+    <!-- PROBLEM → SOLUTION Section -->
+    <div class="problem-solution">
+        <h2>Struggling to get clients online?</h2>
+        <p>Most businesses waste money on ads without proper strategy.</p>
+        <p class="solution-highlight">🔥 I help you generate consistent leads using proven content + ad systems.</p>
+        <p>Organic reels + paid ads strategy = real growth in views, followers, and sales-ready leads.</p>
+    </div>
+
+    <!-- SERVICES Section (max 5, clear and simple) -->
+    <div class="services">
+        <h2>⚡ What I Offer</h2>
+        <div class="service-grid">
+            <div class="service-card"><h3>Reel Strategy</h3><p>Viral hooks & storytelling</p></div>
+            <div class="service-card"><h3>Paid Ads Management</h3><p>Instagram/FB lead campaigns</p></div>
+            <div class="service-card"><h3>Content System</h3><p>Consistent posting & engagement</p></div>
+            <div class="service-card"><h3>Lead Generation Funnel</h3><p>From views to DMs to clients</p></div>
+            <div class="service-card"><h3>Analytics & Optimization</h3><p>Data-driven scaling</p></div>
+        </div>
+    </div>
+
+    <!-- BEFORE/AFTER SLIDESHOW (8 images: 4 pairs) -->
+    <div class="slideshow-section">
+        <h2>📈 Real Results: Before vs After</h2>
+        <div class="slider-container">
+            <div class="slider-main">
+                <img id="slideshowImage" class="slide-img" src="Before1.jpg" alt="Before After slide">
+            </div>
+            <div class="slide-controls">
+                <button class="slide-btn" id="prevSlide">◀ Previous</button>
+                <button class="slide-btn" id="nextSlide">Next ▶</button>
+            </div>
+            <div class="slide-counter" id="slideCounter">Slide 1 / 8</div>
+            <p style="text-align:center; margin-top: 10px; font-size:0.8rem; color:#886B48;">*Swipe to see transformation — 4 before & 4 after proofs</p>
+        </div>
+    </div>
+
+    <!-- REVIEWS: 8-10 reviews -->
+    <div class="reviews">
+        <h2>⭐ Client Love</h2>
+        <div class="review-grid" id="reviewsGrid">
+            <!-- dynamic review load via JS -->
+        </div>
+    </div>
+</main>
+
+<!-- Footer with important pages links: About, Pricing, Terms, Privacy, Disclaimer, Contact -->
+<footer style="background: #F7EBD9; margin-top: 2rem; padding: 2rem 1rem;">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem;">
+        <div>
+            <h4 style="color: var(--deep-brown);">Stark Growth</h4>
+            <p style="font-size: 0.8rem;">Data-driven social media management</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+            <a href="about.html" style="color: var(--soft-brown); text-decoration: none;">About</a>
+            <a href="pricing.html" style="color: var(--soft-brown); text-decoration: none;">Pricing</a>
+            <a href="terms.html" style="color: var(--soft-brown); text-decoration: none;">Terms & Conditions</a>
+            <a href="privacy.html" style="color: var(--soft-brown); text-decoration: none;">Privacy Policy</a>
+            <a href="disclaimer.html" style="color: var(--soft-brown); text-decoration: none;">Disclaimer</a>
+            <a href="contact.html" style="color: var(--soft-brown); text-decoration: none;">Contact Us</a>
+        </div>
+    </div>
+    <div class="copyright">
+        © 2026 Stark Growth All rights reserved
+    </div>
+</footer>
+
+<script>
+    // IMAGE SLIDESHOW LOGIC using the 8 given images: Before1.jpg, After1.jpg, Before2.jpg, After2.jpg, Before3.jpg, After3.jpg, Before4.jpg, After4.jpg
+    // Note: provided Before3.jog (typo .jog but we'll treat as .jpg)
+    const imageList = [
+        "BF1.jpg", "AF1.jpg",
+        "BF2.jpg", "AF2X.jpg",
+        "BF3.jpg", "AF3.jpg",
+        "BF4.jpg", "AF4.jpg"
+    ];
+    let currentIndex = 0;
+    const slideshowImg = document.getElementById("slideshowImage");
+    const slideCounterSpan = document.getElementById("slideCounter");
+    const prevBtn = document.getElementById("prevSlide");
+    const nextBtn = document.getElementById("nextSlide");
+
+    function updateSlide() {
+        slideshowImg.src = imageList[currentIndex];
+        slideshowImg.alt = `Slide ${currentIndex+1}: ${imageList[currentIndex]}`;
+        slideCounterSpan.innerText = `Slide ${currentIndex+1} / ${imageList.length}`;
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % imageList.length;
+        updateSlide();
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + imageList.length) % imageList.length;
+        updateSlide();
+    }
+
+    if (prevBtn && nextBtn) {
+        prevBtn.addEventListener("click", prevSlide);
+        nextBtn.addEventListener("click", nextSlide);
+    }
+    updateSlide();
+
+    // Book Appointment redirect to phone number
+    const bookBtn = document.getElementById("bookAppointmentBtn");
+    if (bookBtn) {
+        bookBtn.addEventListener("click", () => {
+            window.location.href = "tel:+918986717950";
+        });
+    }
+
+    // Generate 10 reviews (8-10) as required
+    const reviewsData = [
+        { name: "Rahul Mehta (Real Estate)", text: "Stark Growth doubled our organic reach in 2 months! Leads increased by 40%. Highly recommend." },
+        { name: "Priya Sharma (Local Boutique)", text: "Finally an SMM who understands reels. Our foot traffic spiked after the reel campaigns." },
+        { name: "Amit Khanna (Fitness Studio)", text: "Paid ads + organic strategy gave us 35+ qualified leads in 30 days. Amazing!" },
+        { name: "Neha Verma (Interior Designer)", text: "Before & after stats are insane. Gained 7k followers in 6 weeks. Professional & reliable." },
+        { name: "Siddharth Nair (Coffee Shop)", text: "Instagram engagement skyrocketed. Their content system saved us hours. Best decision." },
+        { name: "Meera Joshi (Real Estate Agency)", text: "The lead generation system works! We closed 3 deals from IG leads last month." },
+        { name: "Karan Grover (E-com)", text: "Proof screenshots convinced me. Stark growth delivered 2x ROI on ad spend." },
+        { name: "Divya Bhatia (Wellness Coach)", text: "Consistent leads and brand visibility. One of the top social media managers." },
+        { name: "Rohit Sen (Local Service)", text: "Organic views increased from 200 to 12k per reel. The before/after results are real." },
+        { name: "Anjali Desai (Salon Owner)", text: "Highly responsive and strategic. My booking inquiries went up 60% in 45 days." }
+    ];
+    const reviewsContainer = document.getElementById("reviewsGrid");
+    if (reviewsContainer) {
+        reviewsData.forEach(review => {
+            const card = document.createElement("div");
+            card.className = "review-card";
+            card.innerHTML = `<div class="review-text">“${review.text}”</div><div class="review-author">- ${review.name}</div>`;
+            reviewsContainer.appendChild(card);
+        });
+    }
+
+    // Handle image loading errors: show placeholder if image not found, but spec expects images exist.
+    slideshowImg.onerror = function() {
+        this.src = "https://placehold.co/720x1650?text=Image+Missing+Placeholder";
+    };
+</script>
+
+</body>
+</html>
